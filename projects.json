@@ -1,5 +1,40 @@
 [
   {
+    "name": "CutePullToRefresh",
+    "full_name": "MehdiSekoba/CutePullToRefresh",
+    "description": "A cloth-inspired pull-to-refresh component for Android built with Jetpack Compose, featuring an animated hand interaction and adaptive cloth effects.",
+    "url": "https://github.com/MehdiSekoba/CutePullToRefresh",
+    "image": "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/art/ui.gif",
+    "images": [
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/art/ui.gif",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/app/src/main/res/mipmap-hdpi/ic_launcher.webp",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/app/src/main/res/mipmap-mdpi/ic_launcher.webp",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/app/src/main/res/mipmap-mdpi/ic_launcher_round.webp",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/app/src/main/res/mipmap-xhdpi/ic_launcher.webp",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/app/src/main/res/mipmap-xhdpi/ic_launcher_round.webp",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/app/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/cutepulltorefresh/src/main/res/drawable/hand_center.webp",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/cutepulltorefresh/src/main/res/drawable/hand_fist.webp",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/cutepulltorefresh/src/main/res/drawable/hand_left.webp",
+      "https://raw.githubusercontent.com/MehdiSekoba/CutePullToRefresh/main/cutepulltorefresh/src/main/res/drawable/hand_right.webp"
+    ],
+    "language": "Kotlin",
+    "topics": [
+      "android",
+      "android-library",
+      "compose",
+      "composer",
+      "material3"
+    ],
+    "stars": 11,
+    "updated_at": "2026-12-04T06:58:18Z",
+    "created_at": "2026-12-03T09:22:30Z"
+  },
+  {
     "name": "Metaball",
     "full_name": "MehdiSekoba/Metaball",
     "description": "Android Jetpack Compose library for animated metaball effects. Transforms avatars into liquid banners that connect to the Dynamic Island / display cutout, with stretchy drips, scroll-driven expansion, and image/video compositing.",
@@ -76,8 +111,8 @@
       "otp",
       "otp-input"
     ],
-    "stars": 13,
-    "updated_at": "2026-11-30T16:21:29Z",
+    "stars": 14,
+    "updated_at": "2026-12-04T06:56:55Z",
     "created_at": "2026-09-17T14:46:01Z"
   },
   {
