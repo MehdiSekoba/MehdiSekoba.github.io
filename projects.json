@@ -39,8 +39,9 @@
     "full_name": "MehdiSekoba/Metaball",
     "description": "Android Jetpack Compose library for animated metaball effects. Transforms avatars into liquid banners that connect to the Dynamic Island / display cutout, with stretchy drips, scroll-driven expansion, and image/video compositing.",
     "url": "https://github.com/MehdiSekoba/Metaball",
-    "image": "https://raw.githubusercontent.com/MehdiSekoba/Metaball/main/app/src/main/res/mipmap-hdpi/ic_launcher.webp",
+    "image": "https://raw.githubusercontent.com/MehdiSekoba/Metaball/main/ui.gif",
     "images": [
+      "https://raw.githubusercontent.com/MehdiSekoba/Metaball/main/ui.gif",
       "https://raw.githubusercontent.com/MehdiSekoba/Metaball/main/app/src/main/res/mipmap-hdpi/ic_launcher.webp",
       "https://raw.githubusercontent.com/MehdiSekoba/Metaball/main/app/src/main/res/mipmap-hdpi/ic_launcher_round.webp",
       "https://raw.githubusercontent.com/MehdiSekoba/Metaball/main/app/src/main/res/mipmap-mdpi/ic_launcher.webp",
@@ -60,8 +61,7 @@
       "https://raw.githubusercontent.com/MehdiSekoba/Metaball/main/metaball/src/main/res/mipmap-xxhdpi/ic_launcher.webp",
       "https://raw.githubusercontent.com/MehdiSekoba/Metaball/main/metaball/src/main/res/mipmap-xxhdpi/ic_launcher_round.webp",
       "https://raw.githubusercontent.com/MehdiSekoba/Metaball/main/metaball/src/main/res/mipmap-xxxhdpi/ic_launcher.webp",
-      "https://raw.githubusercontent.com/MehdiSekoba/Metaball/main/metaball/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp",
-      "https://raw.githubusercontent.com/MehdiSekoba/Metaball/main/ui.gif"
+      "https://raw.githubusercontent.com/MehdiSekoba/Metaball/main/metaball/src/main/res/mipmap-xxxhdpi/ic_launcher_round.webp"
     ],
     "language": "Kotlin",
     "topics": [
