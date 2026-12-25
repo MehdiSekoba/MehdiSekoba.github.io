@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Reelix documentation, API reference and complete sample walkthrough — video playback orchestration for Jetpack Compose." name="description"/>
+<title>Reelix — Documentation</title>
+<style>
+:root{--bg:#0b0d12;--panel:#11151d;--panel2:#171d28;--text:#e8edf5;--muted:#9aa7b8;--line:#252d3b;--accent:#a78bfa;--accent2:#67e8f9;--green:#86efac;--code:#090c12;--width:1180px}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--accent2);text-decoration:none}a:hover{color:#fff}.top{height:64px;position:sticky;top:0;z-index:20;background:#0b0d12eF;backdrop-filter:blur(16px);border-bottom:1px solid var(--line);display:flex;align-items:center}.topin{width:min(var(--width),calc(100% - 40px));margin:auto;display:flex;align-items:center;gap:24px}.brand{font-weight:850;font-size:20px;letter-spacing:-.7px;color:#fff}.brand i{font-style:normal;color:var(--accent)}.topmeta{color:var(--muted);font-size:13px}.topright{margin-left:auto;display:flex;gap:18px;align-items:center;font-size:13px}.layout{width:min(var(--width),calc(100% - 40px));margin:0 auto;display:grid;grid-template-columns:245px minmax(0,1fr);gap:54px}.sidebar{position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;padding:28px 8px 40px 0;border-right:1px solid var(--line)}.search{width:calc(100% - 18px);background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:10px 12px;color:var(--text);outline:none;margin-bottom:24px}.search:focus{border-color:var(--accent)}.navgroup{margin:20px 0}.navtitle{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:#64748b;font-weight:800;margin:0 0 8px 10px}.navlink{display:block;color:#aab5c5;padding:6px 10px;border-radius:7px;font-size:13px}.navlink:hover,.navlink.active{background:#1b2030;color:#fff}.navlink.active{box-shadow:inset 2px 0 var(--accent)}main{min-width:0;padding:52px 0 100px}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:2px;color:var(--accent2);font-weight:800}.hero{padding:10px 0 48px;border-bottom:1px solid var(--line);margin-bottom:46px}.hero h1{font-size:clamp(42px,6vw,68px);line-height:1.05;letter-spacing:-3px;margin:12px 0 18px}.gradient{background:linear-gradient(100deg,#c4b5fd,#67e8f9);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:18px;color:#aab6c8;max-width:680px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.chip{font-size:11px;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:#b8c2d2;background:var(--panel)}.heroactions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-flex;padding:9px 15px;border-radius:8px;background:var(--accent);color:#11101a;font-weight:750;font-size:13px}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.section{padding:10px 0 44px;border-bottom:1px solid var(--line);margin-bottom:38px;scroll-margin-top:88px}.section h2{font-size:30px;letter-spacing:-1px;margin:4px 0 8px}.section h3{font-size:18px;margin:28px 0 8px}.section p{color:#aab5c5;max-width:790px}.kicker{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.callout{border:1px solid #3b315a;background:#171426;border-radius:10px;padding:14px 16px;margin:18px 0;color:#c9c4df}.callout strong{color:#fff}.note{border-left:3px solid var(--accent2);padding:4px 14px;margin:18px 0;color:#aab5c5}.codebox{position:relative;background:var(--code);border:1px solid var(--line);border-radius:11px;margin:14px 0 22px;overflow:hidden}.codehead{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;border-bottom:1px solid var(--line);color:#77869b;font-size:11px}.copy{border:1px solid #30394a;background:#171d28;color:#cbd5e1;border-radius:6px;padding:4px 9px;font-size:11px;cursor:pointer}.copy:hover{border-color:var(--accent)}pre{margin:0;padding:17px;overflow:auto;color:#d7e1ef;font:12.5px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.inline{background:#1a2030;padding:2px 5px;border-radius:4px;color:#c4b5fd;font-size:.9em}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.tile{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px}.tile b{display:block;color:#e9edf6;margin-bottom:4px}.tile span{color:var(--muted);font-size:13px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;margin:16px 0;font-size:13px}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:#e8edf5;background:var(--panel)}td{color:#aab5c5}.footer{color:#657286;font-size:12px;padding:30px 0}.mobilemenu{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr;gap:0}.sidebar{position:fixed;z-index:30;top:64px;left:0;bottom:0;width:280px;height:auto;background:var(--bg);padding:20px;border-right:1px solid var(--line);transform:translateX(-105%);transition:transform .2s}.sidebar.open{transform:translateX(0)}.mobilemenu{display:inline-flex;background:var(--panel);border:1px solid var(--line);color:#fff;border-radius:7px;padding:6px 10px}.topin{gap:12px}.topmeta{display:none}main{padding-top:35px}.grid{grid-template-columns:1fr}.topright{gap:10px}}
+.section ol,.section ul{margin:14px 0;padding-left:22px;color:#b8c2d2;line-height:1.7}.section li{margin:6px 0}.section li code.inline{white-space:nowrap}
+/* Mobile layout refinements */
+@media (max-width: 600px) {
+  html { scroll-padding-top: 76px; }
+  body { font-size: 14px; overflow-x: hidden; }
+  .top { height: 56px; }
+  .topin { width: calc(100% - 28px); gap: 10px; }
+  .brand { font-size: 18px; flex: 0 0 auto; }
+  .topright { gap: 12px; font-size: 12px; }
+  .layout { width: calc(100% - 28px); }
+  .sidebar { top: 56px; width: min(280px, calc(100vw - 44px)); }
+  main { padding: 26px 0 64px; }
+  .hero { padding: 4px 0 30px; margin-bottom: 30px; }
+  .hero h1 { font-size: clamp(32px, 9vw, 42px); letter-spacing: -1.6px; overflow-wrap: anywhere; }
+  .lead { font-size: 16px; }
+  .section { padding-bottom: 30px; margin-bottom: 26px; min-width: 0; }
+  .section h2 { font-size: 24px; letter-spacing: -.6px; }
+  .section h3 { font-size: 17px; }
+  .section p, .section li { overflow-wrap: anywhere; }
+  .chips { gap: 6px; margin: 18px 0; }
+  .chip { font-size: 10px; }
+  .heroactions { gap: 8px; }
+  .btn { padding: 8px 11px; }
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .tile { padding: 13px; }
+  .codebox, .tablewrap { max-width: 100%; min-width: 0; }
+  pre { max-width: 100%; padding: 12px; font-size: 11px; line-height: 1.6; overflow-x: auto; overscroll-behavior-x: contain; }
+  .codehead { padding: 0 10px; }
+  table { min-width: 520px; font-size: 12px; }
+  th, td { padding: 8px 9px; }
+  .callout, .note { overflow-wrap: anywhere; }
+}
+@media (max-width: 380px) {
+  .topright { gap: 8px; font-size: 11px; }
+  .mobilemenu { padding: 5px 8px; }
+  .hero h1 { font-size: 31px; }
+  .section h2 { font-size: 22px; }
+}
+
+</style>
+</head>
+<body>
+<header class="top"><div class="topin"><button aria-label="Open navigation" class="mobilemenu" id="menuBtn">☰</button><a class="brand" href="#top">Reel<span>ix</span><i>.</i></a><span class="topmeta">Video playback engine for Jetpack Compose</span><div class="topright"><a href="https://github.com/MehdiSekoba">GitHub</a><a href="https://github.com/MehdiSekoba">Source</a></div></div></header>
+<div class="layout">
+<aside class="sidebar" id="sidebar"><input aria-label="Search documentation" class="search" id="search" placeholder="Search documentation…"/>
+<nav id="nav">
+<div class="navgroup"><div class="navtitle">Start here</div><a class="navlink" href="#overview">Overview</a><a class="navlink" href="#installation">Installation</a><a class="navlink" href="#quick-start">Quick start</a></div>
+<div class="navgroup"><div class="navtitle">Playback</div><a class="navlink" href="#autoplay">Automatic playback</a><a class="navlink" href="#visibility">Visibility &amp; delay</a><a class="navlink" href="#strategies">Selection strategies</a><a class="navlink" href="#pool">Player pool &amp; limits</a><a class="navlink" href="#simultaneous">Simultaneous playback</a><a class="navlink" href="#buckets">Buckets &amp; nesting</a></div>
+<div class="navgroup"><div class="navtitle">Control &amp; UI</div><a class="navlink" href="#controls">Playback controls</a><a class="navlink" href="#volume">Mute &amp; volume</a><a class="navlink" href="#position">Playback position</a><a class="navlink" href="#poster">Poster &amp; overlay</a><a class="navlink" href="#content-scale">Content scale modes</a><a class="navlink" href="#fullscreen">Fullscreen</a><a class="navlink" href="#callbacks">Callbacks</a></div>
+<div class="navgroup"><div class="navtitle">Advanced</div><a class="navlink" href="#player-config">Media3 configuration</a><a class="navlink" href="#custom-player">Custom player factory</a><a class="navlink" href="#cache">Disk cache</a><a class="navlink" href="#external">External players</a><a class="navlink" href="#pip">Picture-in-Picture</a><a class="navlink" href="#ads">IMA ads</a><a class="navlink" href="#lifecycle">Lifecycle &amp; memory</a></div>
+<div class="navgroup"><div class="navtitle">Reference</div><a class="navlink" href="#api">API overview</a><a class="navlink" href="#sample">Complete sample lab</a><a class="navlink" href="#sample-config">Sample configuration</a><a class="navlink" href="#sample-feed">Autoplay feed</a><a class="navlink" href="#sample-explore">Explore grid</a><a class="navlink" href="#sample-screens">Other sample pages</a></div>
+</nav></aside>
+<main id="top">
+<section class="hero"><div class="eyebrow">Documentation · Android · Jetpack Compose</div><h1>Playback, <span class="gradient">orchestrated.</span></h1><p class="lead">Reelix is an intelligent video playback manager for Jetpack Compose. It coordinates visibility-based autoplay, player reuse, nested feeds and playback handoff — so your UI can focus on the experience.</p><div class="chips"><span class="chip">Media3 / ExoPlayer</span><span class="chip">Visibility-aware</span><span class="chip">Player pooling</span><span class="chip">Compose-first</span><span class="chip">Crop &amp; fit</span><span class="chip">Grid-ready</span></div><div class="heroactions"><a class="btn" href="#quick-start">Get started →</a><a class="btn secondary" href="https://github.com/MehdiSekoba">View source</a></div></section>
+<section class="section" id="overview">
+<div class="kicker">01 / Start here</div><h2>What is Reelix?</h2>
+<p>Reelix separates the decision of <em>which video should play</em> from the UI that renders it. Each visible host reports its position; a selection strategy ranks eligible videos; the engine assigns a bounded set of reusable Media3 players and coordinates external player hosts.</p>
+<div class="grid">
+<div class="tile"><b>Visibility-based selection</b><span>Choose candidates by visible area, distance to the window center, or screen ordering.</span></div>
+<div class="tile"><b>Reusable Media3 pool</b><span>Limit the number of ExoPlayer instances managed by Reelix instead of creating one per list item.</span></div>
+<div class="tile"><b>Hierarchical buckets</b><span>Nested buckets apply local limits, then ancestor limits across the complete subtree.</span></div>
+<div class="tile"><b>Playback handoff</b><span>Reuse a stable video key when moving between inline, fullscreen and PiP hosts.</span></div>
+<div class="tile"><b>Content scaling</b><span>Fit, crop, stretch, fill width or fill height while the host keeps its own layout size.</span></div>
+<div class="tile"><b>Concurrent playback</b><span>Coordinate multiple eligible videos through bucket limits and a global playback cap.</span></div>
+</div>
+<div class="note">Reelix manages playback orchestration. It does not fetch thumbnails, provide a backend, or automatically configure your app manifest. External player integrations remain responsible for creating and releasing their own player instances.</div>
+</section>
+<section class="section" id="installation">
+<div class="kicker">02 / Start here</div><h2>Installation</h2>
+<p>For local development, include the library module in the same Gradle project.</p>
+<div class="codebox"><div class="codehead"><span>app/build.gradle.kts</span><button class="copy">Copy</button></div><pre><code>dependencies {
+    implementation(project(":reelix"))
+}</code></pre></div>
+<p>Use the exact group, artifact and version from the published release when consuming Reelix from a Maven repository. Do not infer a Maven coordinate from the namespace.</p>
+<h3>Library module configuration</h3>
+<p>The <code class="inline">:reelix</code> module uses <code class="inline">minSdk = 26</code>, Java 17 and compile SDK 37 with minor API level 2. Compose and Media3 types are part of the public API, so their dependencies are exposed with Gradle's <code class="inline">api</code> configuration.</p>
+<div class="tablewrap"><table><thead><tr><th>Dependency group</th><th>Scope</th><th>Why</th></tr></thead><tbody>
+<tr><td>Compose BOM, runtime, UI, UI graphics, foundation</td><td><code>api</code></td><td>Public composables, modifiers, state and layout APIs.</td></tr>
+<tr><td>Media3 common, ExoPlayer, UI Compose</td><td><code>api</code></td><td><code>MediaItem</code>, <code>ExoPlayer</code> and <code>PlayerSurface</code> are used by the public API.</td></tr>
+<tr><td>Activity KTX and Lifecycle Compose/ViewModel Compose</td><td><code>implementation</code></td><td>Lifecycle-aware runtime, ViewModel ownership and PiP activity integration.</td></tr>
+<tr><td>Media3 ExoPlayer IMA</td><td><code>implementation</code></td><td>Used by the optional <code>ReelixAds</code> integration.</td></tr>
+</tbody></table></div>
+<div class="note">The default player uses Media3's default media-source factory. Add the matching Media3 module for formats you need, such as <code class="inline">media3-exoplayer-hls</code> for HLS. The sample app includes HLS support; the library module does not force every app to include every protocol.</div>
+</section>
+<section class="section" id="quick-start"><div class="kicker">03 / Start here</div><h2>Quick start</h2><p>Create one Reelix instance near the screen root, wrap the feed in a bucket, and give every video a stable key.</p><div class="codebox"><div class="codehead"><span>Kotlin · Compose</span><button class="copy">Copy</button></div><pre><code>@Composable
+fun VideoFeed(items: List&lt;VideoItem&gt;) {
+    val reelix = rememberReelix(
+        ReelixConfig(
+            maxPlayers = 3,
+            maxPlaying = 1,
+            startMuted = true,
+        )
+    )
+
+    ReelixBucket(reelix = reelix) {
+        LazyColumn {
+            items(items, key = { it.id }) { item -&gt;
+                ReelixVideo(
+                    reelix = reelix,
+                    videoKey = item.id,
+                    mediaItem = item.mediaItem,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(16f / 9f),
+                    visibilityThreshold = 0.65f,
+                    loop = true,
+                )
+            }
+        }
+    }
+}</code></pre></div></section>
+<section class="section" id="autoplay"><div class="kicker">04 / Playback</div><h2>Automatic playback</h2><p><code class="inline">ReelixVideo</code> is eligible for automatic selection when <code class="inline">autoPlay</code> is true and its visible fraction reaches the configured threshold. Reelix then applies the global and bucket selection rules.</p><div class="codebox"><div class="codehead"><span>Enable or disable autoplay per item</span><button class="copy">Copy</button></div><pre><code>ReelixVideo(
+    reelix = reelix,
+    videoKey = item.id,
+    mediaItem = item.mediaItem,
+    autoPlay = true,
+    loop = true,
+)</code></pre></div><p>Setting <code class="inline">autoPlay = false</code> excludes that host from automatic selection. It can still be started explicitly through <code class="inline">reelix.play(key)</code> when eligible.</p></section>
+<section class="section" id="visibility"><div class="kicker">05 / Playback</div><h2>Visibility threshold &amp; play delay</h2><p><code class="inline">visibilityThreshold</code> is a fraction between 0 and 1. The default is <code class="inline">0.65f</code>. A video must meet the threshold to become eligible. <code class="inline">playDelayMs</code> adds a delay after selection before playback begins.</p><div class="codebox"><div class="codehead"><span>Kotlin</span><button class="copy">Copy</button></div><pre><code>ReelixVideo(
+    reelix = reelix,
+    videoKey = item.id,
+    mediaItem = item.mediaItem,
+    visibilityThreshold = 0.80f,
+    playDelayMs = 250L,
+)</code></pre></div><div class="callout">Threshold is based on the visible area fraction of the host, not a fixed number of pixels. The value must be within <code>0f..1f</code>; delay must be non-negative.</div></section>
+<section class="section" id="strategies">
+<div class="kicker">06 / Playback</div><h2>Selection strategies</h2>
+<p>Strategies rank eligible candidates. Set a global default in <code class="inline">ReelixConfig.strategy</code>, or override it for an individual bucket. In nested buckets, a child strategy ranks that child's candidates first; the parent strategy then ranks direct candidates together with the winners returned by its child buckets.</p>
+<div class="tablewrap"><table><thead><tr><th>Strategy</th><th>Selection behavior</th></tr></thead><tbody>
+<tr><td><code>ClosestToCenter</code></td><td>Prioritizes the candidate nearest the window center.</td></tr>
+<tr><td><code>MostVisible</code></td><td>Prioritizes the candidate with the largest visible fraction.</td></tr>
+<tr><td><code>TopMost</code></td><td>Ranks by top position, then left position.</td></tr>
+<tr><td><code>LeftMost</code></td><td>Ranks by left position, then top position.</td></tr>
+<tr><td><code>All</code></td><td>Returns all candidates ordered by center distance; bucket, ancestor and global limits still apply.</td></tr>
+</tbody></table></div>
+<div class="codebox"><div class="codehead"><span>Kotlin</span><button class="copy">Copy</button></div><pre><code>val reelix = rememberReelix(
+    ReelixConfig(strategy = PlaybackStrategies.MostVisible)
+)
+
+ReelixBucket(
+    reelix = reelix,
+    strategy = PlaybackStrategies.TopMost,
+    maxPlaying = 2,
+) {
+    // Feed or grid content
+}</code></pre></div>
+<h3>Custom strategies</h3>
+<p><code class="inline">PlaybackStrategy</code> is a fun interface. It receives eligible <code class="inline">PlaybackCandidate</code> values and returns them in preference order. The selected order is then constrained by the bucket's own cap, every ancestor bucket cap and the global cap. A strategy chooses winners; it never changes the limits.</p>
+<div class="tablewrap"><table><thead><tr><th>PlaybackCandidate field</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>key</code></td><td>The video key passed to <code>ReelixVideo</code>.</td></tr><tr><td><code>bucketId</code></td><td>The bucket containing the host (0 outside explicit buckets).</td></tr><tr><td><code>visibleFraction</code></td><td>Visible host area, from 0 to 1.</td></tr><tr><td><code>distanceToCenter</code></td><td>Distance in pixels between host center and window center.</td></tr><tr><td><code>top, left</code></td><td>Host position in the window.</td></tr><tr><td><code>order</code></td><td>Order in which the host entered composition.</td></tr>
+</tbody></table></div>
+<div class="codebox"><div class="codehead"><span>Kotlin · Custom strategy</span><button class="copy">Copy</button></div><pre><code>val MostVisibleThenTop = PlaybackStrategy { candidates -&gt;
+    candidates.sortedWith(
+        compareBy({ -it.visibleFraction }, { it.top }, { it.order })
+    )
+}
+
+ReelixBucket(reelix = reelix, strategy = MostVisibleThenTop) {
+    // Content
+}</code></pre></div>
+<div class="note"><code class="inline">ClosestToCenter</code> and <code class="inline">All</code> both return every candidate in distance-to-center order. Neither bypasses bucket or global concurrency limits.</div>
+</section>
+<section class="section" id="pool">
+<div class="kicker">07 / Playback</div><h2>Player pool &amp; concurrency limits</h2>
+<p><code class="inline">maxPlayers</code> limits the number of Media3 players Reelix may keep alive, including idle players retained for reuse. <code class="inline">maxPlaying</code> limits how many selected videos may play at once across the runtime. The configuration requires <code class="inline">maxPlayers &gt;= 1</code> and <code class="inline">maxPlaying</code> in <code class="inline">1..maxPlayers</code>.</p>
+<div class="tablewrap"><table><thead><tr><th>ReelixConfig parameter</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>maxPlayers</code></td><td>3</td><td>Maximum number of Media3 player instances managed by the pool.</td></tr>
+<tr><td><code>maxPlaying</code></td><td>1</td><td>Maximum number of videos selected to play across all buckets.</td></tr>
+<tr><td><code>startMuted</code></td><td>true</td><td>Initial global mute state.</td></tr>
+<tr><td><code>strategy</code></td><td>ClosestToCenter</td><td>Global ranking applied to candidates that survive bucket selection.</td></tr>
+<tr><td><code>player</code></td><td>ReelixPlayerConfig()</td><td>Configuration used to build default Media3 players.</td></tr>
+<tr><td><code>playerFactory</code></td><td>null</td><td>Custom ExoPlayer factory; overrides <code>player</code>.</td></tr>
+<tr><td><code>onPlayerReleased</code></td><td>{}</td><td>Cleanup callback when a pooled Media3 player is permanently released.</td></tr>
+</tbody></table></div>
+<div class="codebox"><div class="codehead"><span>Kotlin</span><button class="copy">Copy</button></div><pre><code>val reelix = rememberReelix(
+    ReelixConfig(
+        maxPlayers = 6,
+        maxPlaying = 4,
+        startMuted = true,
+    )
+)</code></pre></div>
+<h3>How players are assigned</h3>
+<p>On layout updates, Reelix ranks visible hosts: currently selected hosts first, then eligible hosts, then other visible hosts by distance to the center. The first <code class="inline">maxPlayers</code> Media3 hosts can own pooled players. When a host loses its player, the player is recycled into the idle pool; excess idle players are released and reported through <code class="inline">onPlayerReleased</code>. Idle players are also cleared under memory pressure.</p>
+<p>External hosts created through <code class="inline">ReelixExternalVideo</code> are managed by their integration and do not consume the Media3 pool's <code class="inline">maxPlayers</code> slots. They still participate in selection and the global <code class="inline">maxPlaying</code> limit.</p>
+<div class="note">Decoder capacity varies by device, codec and resolution. A larger pool is not automatically better; profile on representative devices and reduce simultaneous playback on devices with limited hardware decoders.</div>
+</section>
+<section class="section" id="simultaneous">
+<div class="kicker">08 / Playback</div><h2>Simultaneous playback &amp; grids</h2>
+<p>To play several visible tiles at once, configure both the global cap and the relevant bucket cap. A video is eligible when it is visible above its <code class="inline">visibilityThreshold</code>, has <code class="inline">autoPlay = true</code>, is not manually paused and is not inside a locked bucket.</p>
+<ol>
+<li><strong>Leaf bucket selection.</strong> Each bucket orders its direct eligible hosts and applies its own <code class="inline">maxPlaying</code>.</li>
+<li><strong>Ancestor selection.</strong> A parent combines its direct candidates with the winners from its child buckets, applies its strategy, then applies its own aggregate <code class="inline">maxPlaying</code>. This means a parent cap constrains the entire nested subtree.</li>
+<li><strong>Global selection.</strong> Reelix applies <code class="inline">ReelixConfig.strategy</code> to the root winners and keeps up to <code class="inline">min(maxPlaying, maxPlayers)</code>.</li>
+</ol>
+<div class="codebox"><div class="codehead"><span>Kotlin · Global configuration</span><button class="copy">Copy</button></div><pre><code>val reelix = rememberReelix(
+    ReelixConfig(
+        maxPlayers = 6,
+        maxPlaying = 4,
+        startMuted = true,
+    )
+)</code></pre></div><div class="codebox"><div class="codehead"><span>Kotlin · Grid bucket</span><button class="copy">Copy</button></div><pre><code>ReelixBucket(
+    reelix = reelix,
+    strategy = PlaybackStrategies.All,
+    maxPlaying = 4,
+) {
+    LazyVerticalGrid(columns = GridCells.Fixed(3)) {
+        items(clips, key = { it.id }) { clip -&gt;
+            ReelixVideo(
+                reelix = reelix,
+                videoKey = clip.id,
+                mediaItem = clip.mediaItem,
+                modifier = Modifier.fillMaxWidth().aspectRatio(1f),
+                contentScale = ContentScale.Crop,
+                overlay = {},
+            )
+        }
+    }
+}</code></pre></div>
+<div class="tablewrap"><table><thead><tr><th>Symptom</th><th>Cause</th></tr></thead><tbody>
+<tr><td>Only one tile plays.</td><td>The global cap, the bucket cap or an ancestor bucket cap is still 1.</td></tr>
+<tr><td>Configuration throws <code>maxPlaying must be in 1..maxPlayers</code>.</td><td>The global <code>maxPlaying</code> is larger than <code>maxPlayers</code>.</td></tr>
+<tr><td>Another screen unexpectedly plays several videos.</td><td>That screen shares a runtime with a higher global cap. Give it a bucket with <code>maxPlaying = 1</code> or a separate Reelix owner/runtime.</td></tr>
+<tr><td>Stutter or decoder errors.</td><td>Too many hardware decoders are active. Lower the playback cap or use posters for some tiles.</td></tr>
+</tbody></table></div>
+<div class="note">Every simultaneously playing Media3 tile may require a decoder. Profile the chosen concurrency level on low-end devices; showing a still poster for some grid cells is often more efficient than autoplaying every tile.</div>
+</section>
+<section class="section" id="buckets">
+<div class="kicker">09 / Playback</div><h2>Buckets &amp; nested feeds</h2>
+<p>A <code class="inline">ReelixBucket</code> groups video hosts under a local strategy and concurrency cap. Buckets can be nested, for example a horizontal carousel inside a vertical feed. A bucket's <code class="inline">maxPlaying</code> applies to its complete subtree, not just its direct children.</p>
+<div class="codebox"><div class="codehead"><span>Kotlin · Nested buckets</span><button class="copy">Copy</button></div><pre><code>ReelixBucket(
+    reelix = reelix,
+    strategy = PlaybackStrategies.MostVisible,
+    maxPlaying = 2, // aggregate cap for this whole subtree
+) {
+    LazyColumn {
+        item {
+            ReelixBucket(
+                reelix = reelix,
+                strategy = PlaybackStrategies.ClosestToCenter,
+                maxPlaying = 1,
+            ) {
+                LazyRow {
+                    // Horizontal video cards
+                }
+            }
+        }
+        items(otherClips) { clip -&gt;
+            ReelixVideo(reelix, clip.id, clip.mediaItem)
+        }
+    }
+}</code></pre></div>
+<div class="callout"><strong>Selection order:</strong> a child bucket first selects its own winners. Its parent then combines those winners with its direct candidates, applies the parent's strategy and cap, and passes the result upward. Finally, the global strategy and global <code class="inline">maxPlaying</code> cap are applied to root winners.</div>
+<p>A video outside an explicit <code class="inline">ReelixBucket</code> belongs to the implicit root bucket (id 0), whose default cap is 1 and strategy is <code class="inline">ClosestToCenter</code>. <code class="inline">bucketId</code> is normally inherited from the enclosing bucket and rarely needs to be set manually.</p>
+<div class="tablewrap"><table><thead><tr><th>ReelixBucket parameter</th><th>Default</th><th>Meaning</th></tr></thead><tbody>
+<tr><td><code>reelix</code></td><td>required</td><td>The runtime that owns the bucket.</td></tr><tr><td><code>strategy</code></td><td>ClosestToCenter</td><td>Orders direct candidates and selected child-bucket winners.</td></tr><tr><td><code>maxPlaying</code></td><td>1</td><td>Maximum number of winners allowed from the complete subtree. Must be at least 1.</td></tr><tr><td><code>locked</code></td><td>false</td><td>Pauses selection in this bucket and all descendants.</td></tr><tr><td><code>content</code></td><td>required</td><td>Composable content containing the video hosts.</td></tr>
+</tbody></table></div>
+<h3>Lock a bucket</h3>
+<p>Set <code class="inline">locked = true</code> to pause selection in that bucket and its descendants. Parent locks are inherited by child buckets. Use the global <code class="inline">reelix.isLocked = true</code> when the entire runtime should stop selecting videos.</p>
+<div class="codebox"><div class="codehead"><span>Kotlin</span><button class="copy">Copy</button></div><pre><code>ReelixBucket(
+    reelix = reelix,
+    locked = isSheetOpen,
+) {
+    VideoCarousel()
+}</code></pre></div></section>
+<section class="section" id="controls"><div class="kicker">10 / Control &amp; UI</div><h2>Playback controls</h2><p>The <code class="inline">overlay</code> slot receives a <code class="inline">ReelixVideoState</code>. If you do not pass an overlay, Reelix draws the built-in <code class="inline">ReelixControls</code> (Play, Pause, Retry, Loading and Mute, without a Material dependency). Pass <code class="inline">overlay = {}</code> for a video with no controls at all, such as a grid tile.</p><div class="codebox"><div class="codehead"><span>Use the default controls explicitly</span><button class="copy">Copy</button></div><pre><code>ReelixVideo(
+    reelix = reelix,
+    videoKey = item.id,
+    mediaItem = item.mediaItem,
+    overlay = { state -&gt;
+        ReelixControls(state)
+    },
+)</code></pre></div><h3>ReelixVideoState</h3><div class="tablewrap"><table><thead><tr><th>Member</th><th>Type</th><th>Meaning</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>Any</code></td><td>The video key of this host.</td></tr><tr><td><code>player</code></td><td><code>ExoPlayer?</code></td><td>Non-null only while this host owns a Media3 player.</td></tr><tr><td><code>isPlaying</code></td><td><code>Boolean</code></td><td>The video is playing.</td></tr><tr><td><code>isBuffering</code></td><td><code>Boolean</code></td><td>The player is buffering.</td></tr><tr><td><code>hasRenderedFirstFrame</code></td><td><code>Boolean</code></td><td>False until the first frame; the poster is shown while it is false.</td></tr><tr><td><code>videoAspectRatio</code></td><td><code>Float</code></td><td>Width/height of the video, 0 while unknown.</td></tr><tr><td><code>error</code></td><td><code>PlaybackException?</code></td><td>Last playback error, cleared by <code>retry()</code> or a new media item.</td></tr><tr><td><code>isBound</code></td><td><code>Boolean</code></td><td>A player (Media3 or external) is attached and showing this video.</td></tr><tr><td><code>isMuted</code></td><td><code>Boolean</code></td><td>Effective mute state of this video.</td></tr><tr><td><code>play()</code></td><td></td><td>Start this video and keep it going over the others, even when <code>autoPlay</code> is false.</td></tr><tr><td><code>pause()</code></td><td></td><td>Pause it and stop it from starting by itself until <code>play()</code> is called.</td></tr><tr><td><code>toggleMute()</code></td><td></td><td>Toggle mute for this video only.</td></tr><tr><td><code>seekTo(ms)</code></td><td></td><td>Seek this video.</td></tr><tr><td><code>retry()</code></td><td></td><td>Clear the error and prepare the player again.</td></tr></tbody></table></div><h3>Commands by key</h3><p>The same commands exist on the runtime, so code outside the overlay can drive a video by its key.</p><div class="codebox"><div class="codehead"><span>Kotlin</span><button class="copy">Copy</button></div><pre><code>reelix.play(videoKey)
+reelix.pause(videoKey)
+reelix.seekTo(videoKey, 30_000L)
+reelix.isLocked = true   // pause everything, e.g. while a bottom sheet covers the list</code></pre></div></section>
+<section class="section" id="volume"><div class="kicker">11 / Control &amp; UI</div><h2>Mute &amp; volume</h2><p>Mute is resolved in three layers, from broad to specific: the global state, a per-video toggle, and a per-video volume. Videos start with <code class="inline">ReelixConfig.startMuted</code>.</p><div class="tablewrap"><table><thead><tr><th>API</th><th>Scope</th><th>Effect</th></tr></thead><tbody><tr><td><code>reelix.isMuted = true</code></td><td>Global</td><td>Mutes or unmutes every video that has no override.</td></tr><tr><td><code>reelix.isMuted(key)</code></td><td>One video</td><td>Effective mute state: per-video setting if any, otherwise global.</td></tr><tr><td><code>reelix.toggleMute(key)</code></td><td>One video</td><td>Toggles that video without changing the global state or other videos.</td></tr><tr><td><code>reelix.setVolume(key, VolumeInfo(muted, volume))</code></td><td>One video</td><td>Sets mute and a volume from 0f to 1f. <code>muted</code> wins over <code>volume</code>. Pass <code>null</code> to go back to the global setting.</td></tr></tbody></table></div><div class="codebox"><div class="codehead"><span>Kotlin</span><button class="copy">Copy</button></div><pre><code>reelix.isMuted = true                 // global
+reelix.toggleMute(videoKey)           // one video
+val muted = reelix.isMuted(videoKey)  // effective state
+
+// Per-video volume, for example from a Slider
+reelix.setVolume(
+    videoKey,
+    VolumeInfo(muted = false, volume = 0.4f),
+)
+
+// Forget the override
+reelix.setVolume(videoKey, null)</code></pre></div><p><code class="inline">ReelixVideoState</code> also provides <code class="inline">toggleMute()</code> and the read-only <code class="inline">isMuted</code>, which is observable: a composable that reads it recomposes on both global and per-video changes. <code class="inline">VolumeInfo</code> validates that <code class="inline">volume</code> is finite and within 0..1.</p><div class="note">A muted video does not request audio focus, so muted autoplay never interrupts the user's music. Focus is requested only while the effective volume is above zero.</div></section>
+<section class="section" id="position"><div class="kicker">12 / Control &amp; UI</div><h2>Playback position &amp; state persistence</h2><p>Read or set a video's playback position, and export/import saved positions for keys of type <code class="inline">String</code>, <code class="inline">Int</code> or <code class="inline">Long</code>.</p><div class="codebox"><div class="codehead"><span>Kotlin</span><button class="copy">Copy</button></div><pre><code>// Read current position
+val info: PlaybackInfo? = reelix.getPlaybackInfo(videoKey)
+
+// Restore a position
+reelix.setPlaybackInfo(videoKey, PlaybackInfo(positionMs = 30_000L))
+
+// Persist exported positions in your own storage
+val saved: ArrayList&lt;String&gt; = reelix.exportState()
+
+// Restore them later
+reelix.importState(saved)</code></pre></div><div class="note">Reelix returns a serializable list; it does not write to DataStore or disk for you. Store and restore the exported value in app-owned persistence.</div><p>Positions are also saved automatically for the lifetime of the screen: <code class="inline">rememberReelix</code> registers with the saveable state registry, so positions of <code class="inline">String</code>, <code class="inline">Int</code> and <code class="inline">Long</code> keys survive process death without extra code. Use <code class="inline">exportState()</code> only when you want to persist them yourself across app launches.</p></section>
+<section class="section" id="poster"><div class="kicker">13 / Control &amp; UI</div><h2>Poster, custom overlay &amp; surface</h2><p>The <code class="inline">poster</code> slot is shown until the first video frame is rendered. Reelix does not download or generate thumbnails; provide your own image loader and UI. The <code class="inline">overlay</code> slot receives <code class="inline">ReelixVideoState</code> and can render custom controls, buffering indicators or errors.</p><div class="codebox"><div class="codehead"><span>Kotlin · Custom slots</span><button class="copy">Copy</button></div><pre><code>ReelixVideo(
+    reelix = reelix,
+    videoKey = item.id,
+    mediaItem = item.mediaItem,
+    poster = {
+        AsyncImage(
+            model = item.thumbnail,
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+        )
+    },
+    overlay = { state -&gt;
+        if (state.isBuffering) {
+            CircularProgressIndicator()
+        }
+        if (state.error != null) {
+            Button(onClick = state::retry) { Text("Retry") }
+        }
+    },
+)</code></pre></div><p><code class="inline">surfaceType</code> selects the Media3 Compose surface type. The current default is <code class="inline">SURFACE_TYPE_TEXTURE_VIEW</code>.</p><p>For grids and full-bleed reels, pair the poster with the same <a href="#content-scale"><code class="inline">contentScale</code></a> as the video, so the thumbnail does not jump when the first frame arrives.</p></section>
+<section class="section" id="content-scale">
+<div class="kicker">14 / Control &amp; UI</div><h2>Content scale modes</h2>
+<p><code class="inline">ReelixVideo.contentScale</code> applies Compose's scaling behavior to the video surface. The host owns the viewport size; the video surface is measured and placed inside or across that viewport according to the selected scale mode.</p>
+<div class="tablewrap"><table><thead><tr><th>Value</th><th>Behavior</th><th>Typical use</th></tr></thead><tbody>
+<tr><td><code>ContentScale.Fit</code></td><td>Preserves the full frame and fits it inside the host; unused space may remain.</td><td>Players where the entire source frame must stay visible.</td></tr>
+<tr><td><code>ContentScale.Crop</code></td><td>Preserves aspect ratio, covers the host and clips overflow.</td><td>Grid tiles and full-screen vertical viewers.</td></tr>
+<tr><td><code>ContentScale.FillBounds</code></td><td>Fills the host exactly and may distort the source aspect ratio.</td><td>Only when stretching is intentional.</td></tr>
+<tr><td><code>ContentScale.FillWidth</code></td><td>Scales to the host width; vertical overflow or empty space depends on the source ratio.</td><td>Width-led layouts.</td></tr>
+<tr><td><code>ContentScale.FillHeight</code></td><td>Scales to the host height; horizontal overflow or empty space depends on the source ratio.</td><td>Height-led layouts.</td></tr>
+<tr><td><code>ContentScale.Inside</code> / <code>None</code></td><td>Use Fit behavior because a video surface does not expose a stable intrinsic pixel size for these modes.</td><td>Use Fit for predictable video sizing.</td></tr>
+</tbody></table></div>
+<div class="codebox"><div class="codehead"><span>Kotlin · Fixed square tile</span><button class="copy">Copy</button></div><pre><code>Box(
+    Modifier
+        .fillMaxWidth()
+        .aspectRatio(1f)
+        .background(Color.Black)
+) {
+    ReelixVideo(
+        reelix = reelix,
+        videoKey = clip.id,
+        mediaItem = clip.mediaItem,
+        modifier = Modifier.fillMaxSize(),
+        contentScale = ContentScale.Crop,
+        poster = {
+            AsyncImage(
+                model = clip.thumbnailUrl,
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop,
+            )
+        },
+        overlay = {},
+    )
+}</code></pre></div>
+<div class="note">Give the host bounded width and height constraints for predictable scaling. Before the video aspect ratio is known, the surface fills the host. If either parent dimension is unbounded, the scaling modifier falls back to the measured surface size.</div>
+<p><code class="inline">ReelixFullscreenDialog</code> uses Fit by default. For a cropped full-screen viewer, host <code class="inline">ReelixVideo(layer = 1, contentScale = ContentScale.Crop)</code> in your own full-screen composable.</p>
+</section>
+<section class="section" id="fullscreen"><div class="kicker">15 / Control &amp; UI</div><h2>Fullscreen handoff</h2><p><code class="inline">ReelixFullscreenDialog</code> hosts the same <code class="inline">videoKey</code> at a higher layer. Reusing the key allows Reelix to hand the playback entry from inline UI to fullscreen instead of treating it as a different video.</p><div class="codebox"><div class="codehead"><span>Kotlin</span><button class="copy">Copy</button></div><pre><code>if (showFullscreen) {
+    ReelixFullscreenDialog(
+        reelix = reelix,
+        videoKey = selected.id, // same key as inline host
+        mediaItem = selected.mediaItem,
+        onDismiss = { showFullscreen = false },
+    )
+}</code></pre></div><h3>Layers</h3><p>Hosts at the highest <em>visible</em> layer win; hosts below it are not eligible while it is on screen. The same key at a higher layer continues the same playback.</p><div class="tablewrap"><table><thead><tr><th>Layer</th><th>Used by</th></tr></thead><tbody><tr><td><code>0</code></td><td>Normal inline hosts (default).</td></tr><tr><td><code>1</code></td><td><code>ReelixFullscreenDialog</code> and your own full-screen viewers.</td></tr><tr><td><code>2</code></td><td><code>ReelixPipHost</code> while the activity is in Picture-in-Picture.</td></tr></tbody></table></div><div class="note">A full-screen viewer that shows <em>different</em> videos than the grid below it (such as an Explore pager) should use its own keys with <code>layer = 1</code>; the grid pauses while the viewer is visible and resumes afterwards.</div></section>
+<section class="section" id="callbacks"><div class="kicker">16 / Control &amp; UI</div><h2>Playback callbacks</h2><p>Implement <code class="inline">ReelixCallback</code> to observe binding, playback transitions, first frame, completion and errors.</p><div class="codebox"><div class="codehead"><span>Kotlin</span><button class="copy">Copy</button></div><pre><code>val callback = object : ReelixCallback {
+    override fun onBound() {
+        // A player was bound to this host
+    }
+    override fun onUnbound() {
+        // This host released its player binding
+    }
+    override fun onPlayingChanged(isPlaying: Boolean) {
+        // Playback state changed
+    }
+    override fun onFirstFrame() {
+        // First frame rendered
+    }
+    override fun onEnded() {
+        // Playback ended
+    }
+    override fun onError(error: PlaybackException) {
+        // Handle playback failure
+    }
+}
+
+ReelixVideo(
+    reelix = reelix,
+    videoKey = item.id,
+    mediaItem = item.mediaItem,
+    callback = callback,
+)</code></pre></div></section>
+<section class="section" id="player-config"><div class="kicker">17 / Advanced</div><h2>Media3 player configuration</h2><p><code class="inline">ReelixPlayerConfig</code> configures the players Reelix creates itself. It is ignored when you supply <code class="inline">ReelixConfig.playerFactory</code>.</p><div class="tablewrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>cacheBytes</code></td><td><code>0L</code></td><td>Disk cache size in bytes; 0 disables the cache.</td></tr><tr><td><code>loadControl</code></td><td><code>null</code></td><td>Custom ExoPlayer <code>LoadControl</code> (buffering policy).</td></tr><tr><td><code>trackSelector</code></td><td><code>null</code></td><td>Factory <code>(Context) -&gt; TrackSelector</code>.</td></tr><tr><td><code>bandwidthMeter</code></td><td><code>null</code></td><td>Custom <code>BandwidthMeter</code>.</td></tr><tr><td><code>renderersFactory</code></td><td><code>null</code></td><td>Custom <code>RenderersFactory</code> (extra decoders).</td></tr><tr><td><code>mediaSourceFactory</code></td><td><code>null</code></td><td>Replaces the media source factory, and with it the cache. Needed for custom data sources.</td></tr><tr><td><code>seekParameters</code></td><td><code>SeekParameters.DEFAULT</code></td><td>Seek precision.</td></tr><tr><td><code>trackSelectionParameters</code></td><td><code>null</code></td><td>Applied to every new player, for example to cap video size or set the audio language.</td></tr><tr><td><code>configurePlayer</code></td><td><code>{}</code></td><td>Last hook: <code>(ExoPlayer) -&gt; Unit</code> called with every newly created player.</td></tr><tr><td><code>handleAudioBecomingNoisy</code></td><td><code>true</code></td><td>Pause when headphones are unplugged.</td></tr></tbody></table></div><div class="codebox"><div class="codehead"><span>Kotlin</span><button class="copy">Copy</button></div><pre><code>val playerConfig = ReelixPlayerConfig(
+    cacheBytes = 150L * 1024 * 1024,
+    seekParameters = SeekParameters.CLOSEST_SYNC,
+    handleAudioBecomingNoisy = true,
+    trackSelectionParameters = { builder -&gt;
+        builder.setMaxVideoSize(1280, 720)
+    },
+    configurePlayer = { player -&gt;
+        player.setVideoScalingMode(C.VIDEO_SCALING_MODE_SCALE_TO_FIT)
+    },
+)
+
+val reelix = rememberReelix(
+    ReelixConfig(player = playerConfig)
+)</code></pre></div><p>Players are built in this order: renderers, load control, track selector, bandwidth meter, media source factory (or the shared cache), audio-noisy handling, then seek parameters, track selection parameters and finally <code class="inline">configurePlayer</code>.</p><div class="callout">For full control over player construction use <code>ReelixConfig.playerFactory</code> instead. <code>trackSelectionParameters.setMaxVideoSize</code> only caps the decoded resolution; it does not change how the video is fitted in its host. Use <a href="#content-scale">contentScale</a> for that.</div></section>
+<section class="section" id="custom-player"><div class="kicker">18 / Advanced</div><h2>Custom player factory</h2><p>Provide a factory when you need to own ExoPlayer creation. It overrides the default player configuration path. Pair it with <code class="inline">onPlayerReleased</code> to release resources associated with each player.</p><div class="codebox"><div class="codehead"><span>Kotlin</span><button class="copy">Copy</button></div><pre><code>val reelix = rememberReelix(
+    ReelixConfig(
+        playerFactory = { context -&gt;
+            ExoPlayer.Builder(context)
+                .build()
+        },
+        onPlayerReleased = { player -&gt;
+            // Release resources attached to this player
+        },
+    )
+)</code></pre></div></section>
+<section class="section" id="cache"><div class="kicker">19 / Advanced</div><h2>Disk cache</h2><p>Set <code class="inline">cacheBytes</code> to enable Reelix's shared cache when using the default media source factory. A value of zero disables it.</p><div class="codebox"><div class="codehead"><span>Kotlin</span><button class="copy">Copy</button></div><pre><code>ReelixPlayerConfig(
+    cacheBytes = 256L * 1024 * 1024,
+)</code></pre></div><div class="note">If you supply a custom <code>mediaSourceFactory</code>, that factory replaces the default source/cache path. Configure caching in your custom factory yourself.</div><ul><li>One <code>SimpleCache</code> lives in <code>cacheDir/reelix_media</code>, shared by every pooled player. Android allows only one instance per directory.</li><li>Eviction is least-recently-used. <code>cacheBytes</code> is read only the first time the cache is created.</li><li>Cache errors are ignored (<code>FLAG_IGNORE_CACHE_ON_ERROR</code>): playback continues from the network.</li></ul></section>
+<section class="section" id="external"><div class="kicker">20 / Advanced</div><h2>External players</h2><p>Integrate a player that is not backed by Reelix's Media3 pool by implementing <code class="inline">ReelixExternalPlayer</code>. Reelix still handles visibility selection and play/pause decisions; your composable must render the external player's view.</p><div class="codebox"><div class="codehead"><span>Kotlin · API shape</span><button class="copy">Copy</button></div><pre><code>interface ReelixExternalPlayer {
+    fun prepare(media: Any, startPositionMs: Long)
+    fun setPlaying(playing: Boolean)
+    fun setOptions(loop: Boolean, volume: Float)
+    fun seekTo(positionMs: Long)
+    fun currentPositionMs(): Long?
+    fun onBound(host: ExternalHost?) {}
+    fun onDeactivated() {}
+}
+
+ReelixExternalVideo(
+    reelix = reelix,
+    videoKey = item.id,
+    media = item.source,
+    player = externalPlayer,
+) { state -&gt;
+    // Render your external player's view here
+}</code></pre></div><div class="tablewrap"><table><thead><tr><th>ReelixExternalVideo parameter</th><th>Default</th></tr></thead><tbody><tr><td><code>reelix, videoKey, media, player</code></td><td>required (<code>media: Any</code> is passed to <code>prepare</code>)</td></tr><tr><td><code>modifier</code></td><td><code>Modifier</code></td></tr><tr><td><code>autoPlay, loop</code></td><td><code>true, true</code></td></tr><tr><td><code>visibilityThreshold</code></td><td><code>0.65f</code></td></tr><tr><td><code>layer, playDelayMs, bucketId, callback</code></td><td>same as <code>ReelixVideo</code></td></tr><tr><td><code>content</code></td><td><code>@Composable BoxScope.(ReelixVideoState) -&gt; Unit</code> renders your player view</td></tr></tbody></table></div><p>Report playback state back through <code class="inline">ExternalHost.reportExternal(isPlaying, isBuffering, firstFrame, aspectRatio)</code> so <code class="inline">ReelixVideoState</code> (and anything that reads it, such as PiP or your overlay) stays accurate. Return <code class="inline">null</code> from <code class="inline">currentPositionMs()</code> to forget the position (for example after the video ended) and a negative value to keep the old one.</p><div class="codebox"><div class="codehead"><span>Kotlin · Adapter around a separate ExoPlayer (from the sample)</span><button class="copy">Copy</button></div><pre><code>class SampleExternalPlayer(
+    context: Context
+) : ReelixExternalPlayer {
+
+    private val player = ExoPlayer.Builder(
+        context.applicationContext
+    ).build()
+
+    private var host: ExternalHost? = null
+
+    init {
+        player.addListener(
+            object : Player.Listener {
+
+                override fun onIsPlayingChanged(
+                    isPlaying: Boolean
+                ) {
+                    host?.reportExternal(
+                        isPlaying = isPlaying,
+                        isBuffering = player.playbackState ==
+                                Player.STATE_BUFFERING
+                    )
+                }
+
+                override fun onPlaybackStateChanged(
+                    playbackState: Int
+                ) {
+                    host?.reportExternal(
+                        isBuffering = playbackState ==
+                                Player.STATE_BUFFERING,
+                        firstFrame = playbackState ==
+                                Player.STATE_READY &amp;&amp;
+                                player.videoSize.width &gt; 0,
+                        aspectRatio = if (
+                            player.videoSize.height &gt; 0
+                        ) {
+                            player.videoSize.width.toFloat() /
+                                    player.videoSize.height
+                        } else {
+                            null
+                        }
+                    )
+                }
+            }
+        )
+    }
+
+    override fun prepare(
+        media: Any,
+        startPositionMs: Long
+    ) {
+        player.setMediaItem(
+            media as MediaItem,
+            startPositionMs.coerceAtLeast(0L)
+        )
+
+        player.prepare()
+    }
+
+    override fun setPlaying(
+        playing: Boolean
+    ) {
+        player.playWhenReady = playing
+    }
+
+    override fun setOptions(
+        loop: Boolean,
+        volume: Float
+    ) {
+        player.repeatMode = if (loop) {
+            Player.REPEAT_MODE_ONE
+        } else {
+            Player.REPEAT_MODE_OFF
+        }
+
+        player.volume = volume
+    }
+
+    override fun seekTo(
+        positionMs: Long
+    ) {
+        player.seekTo(positionMs)
+    }
+
+    override fun currentPositionMs(): Long? {
+        return if (
+            player.playbackState == Player.STATE_ENDED
+        ) {
+            null
+        } else {
+            player.currentPosition
+        }
+    }
+
+    override fun onBound(
+        host: ExternalHost?
+    ) {
+        this.host = host
+    }
+
+    override fun onDeactivated() {
+        player.release()
+        host = null
+    }
+
+    fun attach(view: PlayerView) {
+        view.player = player
+    }
+}</code></pre></div><p>External player instances are not allocated from Reelix’s Media3 pool, so they do not consume maxPlayers slots. They still participate in bucket and global maxPlaying selection. Your integration owns the external player lifecycle and must release its resources when deactivated.</p></section>
+<section class="section" id="pip"><div class="kicker">21 / Advanced</div><h2>Picture-in-Picture</h2><p>PiP is an optional integration. Create a controller with <code class="inline">rememberReelixPip</code>, wrap the screen in <code class="inline">ReelixPipHost</code>, and report eligible playing videos with <code class="inline">ReelixPipSource</code>.</p><div class="codebox"><div class="codehead"><span>Activity Compose</span><button class="copy">Copy</button></div><pre><code>val pip = rememberReelixPip(reelix)
+
+ReelixPipHost(reelix = reelix, pip = pip) {
+    VideoFeed(
+        videoOverlay = { state -&gt;
+            ReelixPipSource(
+                pip = pip,
+                state = state,
+                mediaItem = item.mediaItem,
+            )
+        }
+    )
+}</code></pre></div><h3>Manifest setup</h3><div class="codebox"><div class="codehead"><span>AndroidManifest.xml</span><button class="copy">Copy</button></div><pre><code>&lt;activity
+    android:name=".MainActivity"
+    android:supportsPictureInPicture="true"
+    android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" /&gt;</code></pre></div><div class="callout">Manifest setup is app-owned. Test PiP entry, exit, audio and lifecycle behavior on real devices and Android versions you support.</div><h3>Configuration</h3><div class="tablewrap"><table><thead><tr><th>ReelixPipConfig</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>autoEnter</code></td><td><code>true</code></td><td>Android 12+: enter PiP by itself when the user goes home while a video plays.</td></tr><tr><td><code>enterOnUserLeave</code></td><td><code>true</code></td><td>Before Android 12: enter PiP from <code>onUserLeaveHint</code>.</td></tr><tr><td><code>showPlayPauseAction</code></td><td><code>true</code></td><td>Adds a play/pause button to the PiP window.</td></tr><tr><td><code>playLabel, pauseLabel</code></td><td><code>"Play", "Pause"</code></td><td>Accessibility labels of that button.</td></tr></tbody></table></div><div class="tablewrap"><table><thead><tr><th>ReelixPip member</th><th>Meaning</th></tr></thead><tbody><tr><td><code>isSupported</code></td><td>The device and the activity allow PiP.</td></tr><tr><td><code>isInPip</code></td><td>True while the activity is shown in the small window.</td></tr><tr><td><code>current: PipSource?</code></td><td>The playing video that can enter PiP; null when none plays.</td></tr><tr><td><code>enter(): Boolean</code></td><td>Enter PiP with the current video. False when unsupported, nothing is playing or PiP is already active.</td></tr></tbody></table></div><p><code class="inline">ReelixPipSource</code> reports a video as the PiP source only while it is bound and playing, with its real aspect ratio (clamped by Android to 1:2.39 … 2.39:1). While in PiP, <code class="inline">ReelixPipHost</code> shows that same key at layer 2 and takes the player over without interruption; your screen stays composed underneath, so scroll positions survive. The activity must be a <code class="inline">ComponentActivity</code>.</p></section>
+<section class="section" id="ads"><div class="kicker">22 / Advanced</div><h2>IMA ads</h2><p><code class="inline">ReelixAds</code> provides a Media3 IMA helper: player creation, ad-configured media items, release cleanup and an overlay container for IMA UI.</p><div class="codebox"><div class="codehead"><span>Kotlin</span><button class="copy">Copy</button></div><pre><code>val reelix = rememberReelix(
+    ReelixConfig(
+        playerFactory = ReelixAds::createPlayer,
+        onPlayerReleased = ReelixAds::onPlayerReleased,
+    )
+)
+
+val mediaItem = ReelixAds.mediaItem(
+    contentUri = contentUri,
+    adTagUri = adTagUri,
+)
+
+ReelixVideo(
+    reelix = reelix,
+    videoKey = "episode-01",
+    mediaItem = mediaItem,
+    overlay = { state -&gt;
+        ReelixControls(state)
+        ReelixAdOverlay(state)
+    },
+)</code></pre></div><div class="note">IMA requires the Media3 IMA dependency and a valid ad tag URL. Use a real test ad tag during integration testing.</div><p>Each pooled player owns one <code class="inline">ImaAdsLoader</code>, and the ad container is handed to whichever host currently shows the player. Use a dedicated Reelix instance with a small pool for ads (the sample uses <code class="inline">maxPlayers = 1</code>) so IMA players are not mixed with your normal feed; see "One runtime per scope" under Lifecycle.</p></section>
+<section class="section" id="lifecycle">
+<div class="kicker">23 / Advanced</div><h2>Lifecycle &amp; memory</h2>
+<p><code class="inline">rememberReelix</code> returns a lifecycle-aware runtime scoped to the current <code class="inline">ViewModelStoreOwner</code>. Keep it above lazy-list items; do not create one runtime per row or per video.</p>
+<div class="grid"><div class="tile"><b>Stable keys</b><span>Use the same logical key when the same media moves between inline, fullscreen and PiP hosts.</span></div><div class="tile"><b>One runtime per owner</b><span>Players and saved positions survive configuration changes within the owner.</span></div><div class="tile"><b>Release callbacks</b><span>Use <code>onPlayerReleased</code> to release resources associated with custom pooled Media3 players.</span></div><div class="tile"><b>Memory trimming</b><span>The idle Media3 pool is trimmed for moderate, low and critical running-memory callbacks and on low memory.</span></div></div>
+<h3>Configuration scope</h3>
+<p>The config is read only when a Reelix instance is first created for its <code class="inline">ViewModelStoreOwner</code>. Calling <code class="inline">rememberReelix(otherConfig)</code> under the same owner returns the existing runtime; it does not rebuild the player pool. Give a screen that needs a different strategy, player factory or limit its own owner and clear that owner's <code class="inline">ViewModelStore</code> when the screen is disposed.</p>
+<div class="codebox"><div class="codehead"><span>Kotlin · Isolated runtime (sample Ads screen)</span><button class="copy">Copy</button></div><pre><code>val adsOwner = remember {
+    object : ViewModelStoreOwner {
+        override val viewModelStore = ViewModelStore()
+    }
+}
+
+DisposableEffect(adsOwner) {
+    onDispose { adsOwner.viewModelStore.clear() }
+}
+
+CompositionLocalProvider(LocalViewModelStoreOwner provides adsOwner) {
+    val adReelix = rememberReelix(
+        ReelixConfig(
+            maxPlayers = 1,
+            maxPlaying = 1,
+            playerFactory = ReelixAds::createPlayer,
+            onPlayerReleased = ReelixAds::onPlayerReleased,
+        )
+    )
+    // Use adReelix inside this owner scope.
+}</code></pre></div>
+<div class="note">The runtime uses the application context for player creation and component callbacks. Its release path is idempotent and attempts engine cleanup even if unregistering callbacks fails. Test rapid scrolling, network errors, background/foreground transitions and decoder pressure on real devices.</div>
+</section>
+<section class="section" id="api"><div class="kicker">24 / Reference</div><h2>API overview</h2><div class="tablewrap"><table><thead><tr><th>API</th><th>Purpose</th></tr></thead><tbody><tr><td><code>rememberReelix(config)</code></td><td>Obtain the lifecycle-aware Reelix of the current ViewModelStoreOwner.</td></tr><tr><td><code>ReelixConfig</code></td><td>Global player pool, playback limits, strategy and factory settings.</td></tr><tr><td><code>ReelixPlayerConfig</code></td><td>Configure Media3 player construction.</td></tr><tr><td><code>ReelixVideo</code></td><td>Compose host for a Media3 video.</td></tr><tr><td><code>ReelixBucket</code></td><td>Group hosts with local selection rules and limits.</td></tr><tr><td><code>ReelixVideoState</code></td><td>Playback state and UI commands passed to <code>overlay</code>.</td></tr><tr><td><code>ReelixControls</code></td><td>Minimal built-in controls overlay.</td></tr><tr><td><code>ReelixCallback</code></td><td>Playback lifecycle events.</td></tr><tr><td><code>PlaybackStrategy / PlaybackStrategies / PlaybackCandidate</code></td><td>Built-in and custom selection strategies.</td></tr><tr><td><code>VolumeInfo, PlaybackInfo</code></td><td>Per-video volume and resumable position.</td></tr><tr><td><code>ReelixFullscreenDialog</code></td><td>Fullscreen host using the same video key.</td></tr><tr><td><code>ReelixExternalVideo / ReelixExternalPlayer / ExternalHost</code></td><td>Host a non-Media3 player.</td></tr><tr><td><code>rememberReelixPip / ReelixPipHost / ReelixPipSource / ReelixPip / ReelixPipConfig / PipSource</code></td><td>Optional Picture-in-Picture handoff.</td></tr><tr><td><code>ReelixAds / ReelixAdOverlay</code></td><td>Optional Media3 IMA integration.</td></tr><tr><td><code>ReelixCache</code></td><td>Default shared cache media source factory.</td></tr></tbody></table></div><h3>ReelixVideo</h3><div class="tablewrap"><table><thead><tr><th>Parameter</th><th>Default</th><th>Meaning</th></tr></thead><tbody><tr><td><code>reelix</code></td><td></td><td>Runtime from <code>rememberReelix</code>.</td></tr><tr><td><code>videoKey</code></td><td></td><td>Stable identity. The same key in another place continues the same playback.</td></tr><tr><td><code>mediaItem</code></td><td></td><td>Media3 <code>MediaItem</code> to play.</td></tr><tr><td><code>modifier</code></td><td><code>Modifier</code></td><td>Size and shape of the host.</td></tr><tr><td><code>autoPlay</code></td><td><code>true</code></td><td>Eligible for automatic selection.</td></tr><tr><td><code>loop</code></td><td><code>true</code></td><td>Repeat the video.</td></tr><tr><td><code>visibilityThreshold</code></td><td><code>0.65f</code></td><td>Visible fraction (0..1) needed to become eligible.</td></tr><tr><td><code>layer</code></td><td><code>0</code></td><td>A visible higher layer takes over from lower ones; 1 = fullscreen; 2 = PiP host.</td></tr><tr><td><code>playDelayMs</code></td><td><code>0L</code></td><td>Delay between being chosen and starting.</td></tr><tr><td><code>bucketId</code></td><td><code>LocalReelixBucket.current</code></td><td>Inherited from the enclosing <code>ReelixBucket</code>.</td></tr><tr><td><code>callback</code></td><td><code>null</code></td><td>Optional <code>ReelixCallback</code>.</td></tr><tr><td><code>surfaceType</code></td><td><code>SURFACE_TYPE_TEXTURE_VIEW</code></td><td>Media3 Compose surface type.</td></tr><tr><td><code>contentScale</code></td><td><code>ContentScale.Fit</code></td><td>Fit preserves the full frame; Crop covers and clips; FillBounds stretches; FillWidth and FillHeight scale by one dimension. Inside and None fall back to Fit.</td></tr><tr><td><code>poster</code></td><td><code>{}</code></td><td>Shown until the first frame is rendered.</td></tr><tr><td><code>overlay</code></td><td><code>ReelixControls(it)</code></td><td>Controls, spinner and error UI; <code>{}</code> for none.</td></tr></tbody></table></div><h3>Reelix runtime</h3><div class="tablewrap"><table><thead><tr><th>Member</th><th>Meaning</th></tr></thead><tbody><tr><td><code>isMuted</code></td><td>Global mute state (read/write).</td></tr><tr><td><code>isLocked</code></td><td>Pause everything (read/write).</td></tr><tr><td><code>play(key) / pause(key) / seekTo(key, ms)</code></td><td>Control one video.</td></tr><tr><td><code>isMuted(key) / toggleMute(key) / setVolume(key, VolumeInfo?)</code></td><td>Per-video mute and volume.</td></tr><tr><td><code>getPlaybackInfo(key) / setPlaybackInfo(key, info)</code></td><td>Read or restore a position.</td></tr><tr><td><code>setBucketLocked(bucketId, locked)</code></td><td>Lock a bucket by id (<code>ReelixBucket(locked = …)</code> calls this for you).</td></tr><tr><td><code>exportState() / importState(list)</code></td><td>Positions of String, Int and Long keys.</td></tr></tbody></table></div><h3>Ads</h3><div class="tablewrap"><table><thead><tr><th>Member</th><th>Meaning</th></tr></thead><tbody><tr><td><code>ReelixAds.createPlayer(context)</code></td><td>Use as <code>ReelixConfig.playerFactory</code>. Creates an ExoPlayer with its own ImaAdsLoader.</td></tr><tr><td><code>ReelixAds.onPlayerReleased(player)</code></td><td>Use as <code>ReelixConfig.onPlayerReleased</code>. Releases the ad loader.</td></tr><tr><td><code>ReelixAds.mediaItem(contentUri, adTagUri)</code></td><td>Build an ad-enabled <code>MediaItem</code>.</td></tr><tr><td><code>ReelixAdOverlay(state)</code></td><td>Place in the overlay, above the video; the surface IMA draws its UI into.</td></tr></tbody></table></div></section>
+<section class="section" id="sample">
+<div class="kicker">25 / Reference</div><h2>Complete sample lab</h2>
+<p>The sample is an Android app in the same repository as the library (<code class="inline">:app</code> and <code class="inline">:reelix</code>). It demonstrates the public playback API through separate screens. The examples below are focused excerpts from the current sample implementation; the complete source remains in the <code class="inline">app</code> module.</p>
+<div class="tablewrap"><table><thead><tr><th>Page</th><th>Shows</th><th>Library features</th></tr></thead><tbody>
+<tr><td>Autoplay Feed</td><td>Scrollable vertical video cards, 65% visibility threshold</td><td><code>ReelixBucket</code>, <code>ReelixVideo</code>, poster, controls, volume, PiP and fullscreen.</td></tr>
+<tr><td>Explore</td><td>Scrollable three-column mosaic grid and full-screen vertical viewer</td><td>Crop scaling, concurrent playback, bucket cap, layer handoff and pager.</td></tr>
+<tr><td>Selection Strategies</td><td>Change the strategy used by the feed</td><td><code>PlaybackStrategies.*</code></td></tr>
+<tr><td>Buckets</td><td>Nested horizontal groups inside a vertical feed</td><td><code>ReelixBucket</code>, inherited locking and nested caps.</td></tr>
+<tr><td>Player Configuration</td><td>Player pool and Media3 settings</td><td><code>ReelixConfig</code>, <code>ReelixPlayerConfig</code>.</td></tr>
+<tr><td>Picture in Picture</td><td>Continue a playing video in PiP</td><td><code>rememberReelixPip</code>, <code>ReelixPipHost</code>, <code>ReelixPipSource</code>.</td></tr>
+<tr><td>IMA Ads</td><td>Enter a content URL and VAST/VMAP ad tag</td><td><code>ReelixAds</code>, isolated Reelix owner.</td></tr>
+<tr><td>Playback Callbacks</td><td>Live playback event log</td><td><code>ReelixCallback</code>.</td></tr>
+<tr><td>External Player Adapter</td><td>Use a separate player through Reelix selection</td><td><code>ReelixExternalPlayer</code>, <code>ReelixExternalVideo</code>.</td></tr>
+</tbody></table></div>
+<div class="callout"><strong>Sample media:</strong> the current sample catalog contains 14 poster/video pairs. These are externally hosted URLs; availability, redirects, rate limits and encoding are controlled by the media hosts, not by Reelix. Replace them with stable URLs you control for production demonstrations.</div>
+<h3>Data model</h3>
+<p><code class="inline">ReelixClips.all</code> contains 14 <code class="inline">ReelixClip</code> records. Each record stores a stable ID, display title, video URL and matching thumbnail URL. The Media3 <code class="inline">MediaItem</code> is built on demand and uses a namespaced media ID.</p>
+<div class="codebox"><div class="codehead"><span>app/src/main/java/ir/mehdisekoba/sample/data/ReelixClips.kt · model</span><button class="copy">Copy</button></div><pre><code>data class ReelixClip(
+    val id: String,
+    val title: String,
+    val videoUrl: String,
+    val thumbnailUrl: String,
+) {
+    val mediaItem: MediaItem
+        get() = MediaItem.Builder()
+            .setMediaId("reelix-sample-$id")
+            .setUri(videoUrl)
+            .build()
+}
+
+// ReelixClips.all contains 14 matching thumbnail/video pairs.</code></pre></div>
+<div class="heroactions"><a class="btn secondary" href="https://github.com/MehdiSekoba/Reelix">Open Reelix repository ↗</a></div>
+</section>
+<section class="section" id="sample-config">
+<div class="kicker">26 / Reference</div><h2>Sample configuration</h2>
+<p>The sample creates one shared Reelix runtime and PiP controller in <code class="inline">ReelixSampleApp</code>. Feed and Explore use the same runtime but apply different bucket caps: the feed permits one active video, while Explore permits up to four selected tiles.</p>
+<div class="codebox"><div class="codehead"><span>ui/ReelixSampleApp.kt · current config</span><button class="copy">Copy</button></div><pre><code>private val reelixConfig = ReelixConfig(
+    maxPlayers = 6,
+    maxPlaying = 4,
+    startMuted = true,
+    strategy = PlaybackStrategies.ClosestToCenter,
+    player = ReelixPlayerConfig(
+        cacheBytes = 128L * 1024L * 1024L,
+        handleAudioBecomingNoisy = true,
+    ),
+)</code></pre></div>
+<div class="note">The runtime reads its configuration when first created for the current <code class="inline">ViewModelStoreOwner</code>. Changing the Kotlin config value later does not rebuild an existing runtime. The Feed screen narrows playback to one through its bucket; the Explore screen sets its bucket cap to four.</div>
+<h3>Shared screen structure</h3>
+<div class="codebox"><div class="codehead"><span>ui/ReelixSampleApp.kt · app setup</span><button class="copy">Copy</button></div><pre><code>@Composable
+fun ReelixSampleApp() {
+    val reelix = rememberReelix(reelixConfig)
+    val pip = rememberReelixPip(reelix, ReelixPipConfig())
+
+    MaterialTheme(colorScheme = lightColorScheme()) {
+        ReelixPipHost(
+            reelix = reelix,
+            pip = pip,
+            modifier = Modifier.fillMaxSize(),
+        ) {
+            // Scaffold keeps the app TopAppBar in place.
+            // Feed and Explore content scroll inside their own LazyColumn.
+            SampleNavigation(reelix = reelix, pip = pip)
+        }
+    }
+}</code></pre></div>
+<p>The app-level Top App Bar is separate from the feed and Explore content. Feed introductions and the Explore search field are list items inside their respective scrolling content, so they scroll away instead of remaining as fixed section headers.</p>
+</section>
+<section class="section" id="sample-feed">
+<div class="kicker">27 / Reference</div><h2>Autoplay feed</h2>
+<p>The feed is a single <code class="inline">LazyColumn</code> inside a <code class="inline">ReelixBucket(maxPlaying = 1)</code>. Its introduction is the first lazy-list item, not a fixed header. Each card uses a bounded 9:12 viewport, a cropped poster and a video surface with the same crop behavior. A card becomes eligible after 65% of its visible area is on screen.</p>
+<div class="codebox"><div class="codehead"><span>ui/feed/FeedScreen.kt · core structure</span><button class="copy">Copy</button></div><pre><code>@Composable
+fun FeedScreen(
+    reelix: Reelix,
+    pip: ReelixPip,
+    strategy: PlaybackStrategy,
+    onFullscreen: (ReelixClip) -&gt; Unit,
+) {
+    ReelixBucket(
+        reelix = reelix,
+        strategy = strategy,
+        maxPlaying = 1,
+    ) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                start = 12.dp,
+                top = 12.dp,
+                end = 12.dp,
+                bottom = 28.dp,
+            ),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            item(key = "feed-introduction") {
+                FeedIntroduction() // scrolls with the feed
+            }
+            items(ReelixClips.all, key = { it.id }) { clip -&gt;
+                ReelixClipCard(reelix, pip, clip, onFullscreen)
+            }
+        }
+    }
+}</code></pre></div>
+<h3>Video host inside a card</h3>
+<div class="codebox"><div class="codehead"><span>ui/feed/ReelixClipCard.kt · ReelixVideo</span><button class="copy">Copy</button></div><pre><code>ReelixVideo(
+    reelix = reelix,
+    videoKey = clip.id,
+    mediaItem = clip.mediaItem,
+    modifier = Modifier.fillMaxSize(),
+    autoPlay = true,
+    loop = true,
+    visibilityThreshold = 0.65f,
+    contentScale = ContentScale.Crop,
+    playDelayMs = if (clip.id == ReelixClips.all.first().id) 350L else 0L,
+    poster = {
+        ClipPoster(
+            clip = clip,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+        )
+    },
+    overlay = { state -&gt;
+        ClipOverlay(reelix, state, pip, clip, onFullscreen)
+    },
+)</code></pre></div>
+<p>The overlay demonstrates per-video volume, play/pause, retry, PiP and fullscreen. The first card uses a 350 ms play delay as a visible example of <code class="inline">playDelayMs</code>.</p>
+</section>
+<section class="section" id="sample-explore">
+<div class="kicker">28 / Reference</div><h2>Explore grid</h2>
+<p>The Explore screen is a vertically scrolling three-column mosaic. It alternates a 2×2 large tile beside two stacked square tiles with rows of three square tiles; the large tile switches sides between mosaic blocks. Every cell gets its dimensions from the grid layout, and both the poster and video use <code class="inline">ContentScale.Crop</code> to fill the cell.</p>
+<div class="grid"><div class="tile"><b>Scrollable search</b><span>The search field is the first item in the same LazyColumn, so it scrolls away with the grid instead of staying pinned.</span></div><div class="tile"><b>Fixed cell geometry</b><span>Normal cells are square; a mosaic block has a 3:2 ratio with a 2×2 large tile and two stacked small tiles.</span></div><div class="tile"><b>Concurrent previews</b><span>The app-wide cap and Explore bucket cap are both 4. Reelix selects up to four eligible tiles.</span></div><div class="tile"><b>Full-screen viewer</b><span>Tapping a tile opens a vertical pager with its own keys and <code>layer = 1</code>. The grid is removed while the viewer is open.</span></div></div>
+<div class="codebox"><div class="codehead"><span>ui/explore/ExploreScreen.kt · search and playback scope</span><button class="copy">Copy</button></div><pre><code>@Composable
+fun ExploreScreen(reelix: Reelix) {
+    var query by rememberSaveable { mutableStateOf("") }
+    var viewerIndex by rememberSaveable { mutableStateOf&lt;Int?&gt;(null) }
+
+    val visibleClips = ReelixClips.all.filter { clip -&gt;
+        query.isBlank() || clip.title.contains(query, ignoreCase = true)
+    }
+    val blocks = createBlocks(visibleClips)
+
+    if (viewerIndex == null) {
+        ReelixBucket(
+            reelix = reelix,
+            strategy = PlaybackStrategies.All,
+            maxPlaying = 4,
+        ) {
+            LazyColumn {
+                item(key = "explore-search") {
+                    ExploreSearchBar(query, onQueryChange = { query = it })
+                }
+                items(blocks) { block -&gt;
+                    // Render row or mosaic cells.
+                }
+            }
+        }
+    } else {
+        ExploreVideoScreen(
+            reelix = reelix,
+            clips = visibleClips,
+            startIndex = viewerIndex!!.coerceIn(visibleClips.indices),
+            onBack = { viewerIndex = null },
+        )
+    }
+}</code></pre></div><div class="codebox"><div class="codehead"><span>ui/explore/ExploreTile.kt · cropped preview</span><button class="copy">Copy</button></div><pre><code>ReelixVideo(
+    reelix = reelix,
+    videoKey = "explore_${clip.id}",
+    mediaItem = clip.mediaItem,
+    modifier = Modifier.fillMaxSize(),
+    autoPlay = true,
+    loop = true,
+    visibilityThreshold = 0.65f,
+    contentScale = ContentScale.Crop,
+    poster = {
+        ClipPoster(clip = clip, modifier = Modifier.fillMaxSize())
+    },
+    overlay = {},
+)</code></pre></div>
+<p>The full-screen viewer uses a separate key such as <code class="inline">explore_viewer_${clip.id}</code>, <code class="inline">layer = 1</code>, a vertical pager and the same crop behavior. Sound control is available in the viewer; grid tiles stay free of playback controls.</p>
+</section>
+<section class="section" id="sample-screens">
+<div class="kicker">29 / Reference</div><h2>Other sample pages</h2>
+<p>The remaining screens exercise selection, nesting, lifecycle integrations and callbacks. The values below are taken from the current sample sources.</p>
+<div class="tablewrap"><table><thead><tr><th>Screen</th><th>Current behavior</th><th>What it demonstrates</th></tr></thead><tbody>
+<tr><td>Selection Strategies</td><td>Offers ClosestToCenter, MostVisible, TopMost, LeftMost and All. It reuses FeedScreen and keeps the feed bucket at one playing video.</td><td>Changing a <code>PlaybackStrategy</code> at runtime without rebuilding the Reelix runtime.</td></tr>
+<tr><td>Buckets</td><td>A vertical parent bucket contains three horizontal child buckets. Parent and child caps are each one; a filter chip locks/unlocks the parent.</td><td>Nested selection, aggregate ancestor limits and inherited locking.</td></tr>
+<tr><td>Player Configuration</td><td>The app runtime is configured with <code>maxPlayers = 6</code>, <code>maxPlaying = 4</code>, muted start, ClosestToCenter and a 128 MiB cache.</td><td>How ReelixConfig and ReelixPlayerConfig control the shared runtime. The live config is in <code>ReelixSampleApp.kt</code>.</td></tr>
+<tr><td>Picture in Picture</td><td>Reports one playing clip through ReelixPipSource and offers an Enter PiP action.</td><td>PiP source reporting, same-key player handoff and layer 2 host.</td></tr>
+<tr><td>IMA Ads</td><td>Uses a separate ViewModelStoreOwner and a one-player Reelix instance. The screen accepts a content URL and VAST/VMAP ad tag URL.</td><td>ReelixAds player factory, release callback, ad-configured MediaItem and ReelixAdOverlay.</td></tr>
+<tr><td>Playback Callbacks</td><td>Shows a non-looping clip, records callback events in a scrollable log and writes them to Logcat.</td><td>Binding, playback, first-frame, completion and error callbacks.</td></tr>
+<tr><td>External Player Adapter</td><td>Wraps a separately created Media3 ExoPlayer behind ReelixExternalPlayer and renders it through PlayerView.</td><td>ExternalHost state reporting and selection without consuming the Reelix Media3 pool.</td></tr>
+</tbody></table></div>
+<h3>Nested bucket example</h3>
+<div class="codebox"><div class="codehead"><span>ui/buckets/BucketScreen.kt · parent bucket</span><button class="copy">Copy</button></div><pre><code>ReelixBucket(
+    reelix = reelix,
+    strategy = PlaybackStrategies.ClosestToCenter,
+    maxPlaying = 1,
+    locked = locked,
+) {
+    LazyColumn {
+        items(sections) { section -&gt;
+            ReelixBucket(
+                reelix = reelix,
+                strategy = PlaybackStrategies.MostVisible,
+                maxPlaying = 1,
+            ) {
+                LazyRow {
+                    // Video cards for this section
+                }
+            }
+        }
+    }
+}</code></pre></div>
+<h3>External player contract</h3>
+<div class="codebox"><div class="codehead"><span>ui/external/SampleExternalPlayer.kt · state reporting</span><button class="copy">Copy</button></div><pre><code>override fun onIsPlayingChanged(isPlaying: Boolean) {
+    host?.reportExternal(
+        isPlaying = isPlaying,
+        isBuffering = player.playbackState == Player.STATE_BUFFERING,
+    )
+}
+
+override fun onDeactivated() {
+    player.release()
+    host = null
+}</code></pre></div>
+
+</section>
+
+<footer class="footer">Reelix documentation · Built for Jetpack Compose · Keep API descriptions in sync with the source release.</footer>
+</main></div>
+<script>
+const sidebar=document.getElementById('sidebar');document.getElementById('menuBtn').addEventListener('click',()=>sidebar.classList.toggle('open'));
+document.querySelectorAll('.navlink').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.navlink').forEach(x=>x.classList.remove('active'));a.classList.add('active');sidebar.classList.remove('open')}));
+document.querySelectorAll('.copy').forEach(btn=>btn.addEventListener('click',async()=>{const code=btn.closest('.codebox').querySelector('code').innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy',1200)}catch(e){btn.textContent='Select code'}}));
+document.getElementById('search').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.navlink').forEach(a=>{const target=document.querySelector(a.getAttribute('href'));const match=a.textContent.toLowerCase().includes(q)||(target&&target.innerText.toLowerCase().includes(q));a.style.display=match?'block':'none'})});
+const sections=[...document.querySelectorAll('.section')];const links=[...document.querySelectorAll('.navlink')];const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id))}}),{rootMargin:'-18% 0px -70% 0px'});sections.forEach(s=>observer.observe(s));
+</script>
+</body></html>
