@@ -78,8 +78,10 @@
 <section class="section" id="installation">
 <div class="kicker">02 / Start here</div><h2>Installation</h2>
 <p>For local development, include the library module in the same Gradle project.</p>
-<div class="codebox"><div class="codehead"><span>app/build.gradle.kts</span><button class="copy">Copy</button></div><pre><code>dependencies {
-    dependencies {     implementation("io.github.mehdisekoba:reelix:1.0.0") }
+<div class="codebox"><div class="codehead"><span>app/build.gradle.kts</span><button class="copy">Copy</button></div><pre><code>
+  dependencies {    
+  implementation("io.github.mehdisekoba:reelix:1.0.0") 
+  }
 }</code></pre></div>
 <p>Use the exact group, artifact and version from the published release when consuming Reelix from a Maven repository. Do not infer a Maven coordinate from the namespace.</p>
 <h3>Library module configuration</h3>
