@@ -82,7 +82,7 @@
   dependencies {    
   implementation("io.github.mehdisekoba:reelix:1.0.0") 
   }
-}</code></pre></div>
+</code></pre></div>
 <p>Use the exact group, artifact and version from the published release when consuming Reelix from a Maven repository. Do not infer a Maven coordinate from the namespace.</p>
 <h3>Library module configuration</h3>
 <p>The <code class="inline">:reelix</code> module uses <code class="inline">minSdk = 26</code>, Java 17 and compile SDK 37 with minor API level 2. Compose and Media3 types are part of the public API, so their dependencies are exposed with Gradle's <code class="inline">api</code> configuration.</p>
